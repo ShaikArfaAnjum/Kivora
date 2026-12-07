@@ -8,8 +8,8 @@
 [![React](https://img.shields.io/badge/Frontend-React%2019%20+%20Vite%208-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![Google Gemini](https://img.shields.io/badge/AI%20Core-Google%20Gemini%203.8%20Flash-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev)
-[![Gnani AI](https://img.shields.io/badge/Voice%20AI-Gnani%20Prisma%20%2B%20Timbre%20(In%20Progress)-7952EC?style=for-the-badge)](https://gnani.ai)
 [![SQLite](https://img.shields.io/badge/Database-SQLite%20+%20SQLAlchemy-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org)
+[![Hackathon](https://img.shields.io/badge/Hackathon-ByteXL%20HacXlerate%202026-F97316?style=for-the-badge)](#-hackathon-context)
 
 <br/>
 
@@ -19,8 +19,8 @@
 
 <br/>
 
-> **Built for The Great Indian Internship Challenge by Gnani**  
-> *Connecting AI creators, brands, and creative agencies through smart discovery, transparent workflows, verified portfolios, and voice-first assistance.*
+> **Built for the ByteXL HacXlerate 2026 Hackathon · Kampus.VC Challenge: AI Content Creator Marketplace**  
+> *Connecting AI creators, brands, and creative agencies through smart discovery, transparent workflows, verified portfolios, and AI-assisted briefs.*
 
 </div>
 
@@ -33,6 +33,20 @@
 > Review our comprehensive one-page strategic brief:  
 > 👉 **[📄 Click here to view the Kivora One-Page Solution Pitch (PDF)](./Kivora_Solution_Overview.pdf)**  
 > *(Also accessible at [`docs/Kivora_Solution_Overview.pdf`](./docs/Kivora_Solution_Overview.pdf))*
+
+---
+
+## 🏆 Hackathon Context
+
+Kivora was built for **ByteXL HacXlerate 2026**, a national-level hackathon, on the **Kampus.VC challenge: AI Content Creator Marketplace**.
+
+| Kampus.VC brief asks for | How Kivora delivers it |
+| :--- | :--- |
+| **Creator profiles** | Verified creator portfolios with tool stacks, licensing tiers, and proof-of-workflow evidence |
+| **Briefs** | AI-assisted brief builder that turns brand goals into structured production briefs |
+| **Search** | Filterable creator discovery plus an explainable 4-dimensional matching engine |
+
+**Result:** qualified for Round 2 as one of the top 80 teams out of 800.
 
 ---
 
@@ -68,7 +82,6 @@ However, traditional freelance sites (Upwork, Fiverr) fail because they are not 
 2. **Portfolio Hallucination & Stolen Renders:** Brands have zero guarantees that the creator actually synthesized the showcased asset, leading to unverified claims, stolen renders, and wasted budgets.
 3. **Vague Commercial Briefs:** Brands unfamiliar with generative pipelines write ambiguous briefs, resulting in wasted GPU compute, mismatched aspect ratios, and endless revision loops.
 4. **Scattered Collaboration & Trust Deficit:** Applications, invitations, deliverables, revisions, and milestone payments live in fragmented tools without verified proof of process.
-5. **Language Barrier:** Many talented creators and small brands across India are far more comfortable speaking in their regional language (Telugu, Hindi) than writing in English.
 
 ---
 
@@ -80,7 +93,7 @@ However, traditional freelance sites (Upwork, Fiverr) fail because they are not 
 * **AI-Assisted Structured Brief Builder:** Converts conversational brand objectives into rigorous production briefs specifying aspect ratios (16:9, 9:16, 1:1), 4K resolutions, revision allowances, and commercial license buyouts.
 * **Explainable Matching Engine:** Matches briefs against creators based on a 4-dimensional scoring model (Skill Match, Tool Capability, Aesthetic Style, and Budget Fit).
 * **Milestone Escrow Workspaces:** Payments and deliverables are structured in milestone contracts (`KICKOFF` $\rightarrow$ `DRAFT_SUBMITTED` $\rightarrow$ `REVISION` $\rightarrow$ `FINAL_APPROVED`) ensuring mutual trust.
-* **Kivo AI Multilingual Co-Pilot:** A friendly, grounded conversational concierge powered by **Google Gemini 3.8 Flash** with **Gnani AI voice capabilities in progress** (English, Hindi, Telugu).
+* **Kivo AI Co-Pilot:** A friendly, grounded conversational concierge powered by **Google Gemini 3.8 Flash**.
 
 ---
 
@@ -125,7 +138,7 @@ However, traditional freelance sites (Upwork, Fiverr) fail because they are not 
 
 ---
 
-## 🤖 AI & Voice Capabilities
+## 🤖 AI Capabilities
 
 ### Google Gemini 3.8 Flash — Core Reasoning Engine
 Gemini serves as Kivora's primary reasoning engine across the platform:
@@ -133,17 +146,6 @@ Gemini serves as Kivora's primary reasoning engine across the platform:
 * **Pitch Proposal Assistant:** Formulates brief-tailored creator pitches grounded strictly in verified portfolio facts.
 * **Creative Deliverable Evaluation:** Evaluates uploaded deliverables against brief guidelines.
 * **Kivo AI Concierge:** Real-time conversational co-pilot grounded in `backend/app/data/kivora_knowledge_base.json`.
-
-### 🎙️ Gnani AI Voice Integration.
-We integrated **Gnani AI voice capabilities** into Kivo AI to enable hands-free voice interactions:
-* **Gnani Prisma STT (`prisma-v3.0`):** Speech-to-Text transcription with verified low-latency performance across **English (`en-IN`)**, **Hindi (`hi-IN`)**, and **Telugu (`te-IN`)**.
-* **Gnani Timbre TTS (`timbre-v3.0`):** Natural spoken speech synthesis with expressive vocal delivery (Default voice: `Shivani`).
-* **Dedicated Full-Screen Voice Assistant:** Features real-time audio waveform visualizers, language pickers, and audio playback controls.
-* *Status:* Backend services and API endpoints (`/api/voice/config`, `/api/voice/transcribe`, `/api/voice/synthesize`, `/api/voice/kivo-voice-chat`) and frontend voice components are integrated and undergoing progressive refinement.
-
-```text
-User Speech (Mic) ──► Gnani Prisma STT ──► Kivo Engine ──► Gemini 3.8 Flash ──► Gnani Timbre TTS ──► Spoken Audio Playback
-```
 
 ---
 
@@ -155,10 +157,8 @@ User Speech (Mic) ──► Gnani Prisma STT ──► Kivo Engine ──► Gem
 | **Backend API** | FastAPI, Python 3.11 | High-throughput async REST API with Pydantic v2 schemas and CORS middleware |
 | **Database** | SQLite + SQLAlchemy 2.0 ORM | Normalized relational schema with foreign key enforcement and transactional safety |
 | **Reasoning Engine** | Google Gemini (`gemini-3.8-flash`) | GenAI SDK with grounded platform prompt templates and deterministic fallbacks |
-| **Voice AI Engine** | Gnani AI (`prisma-v3.0`, `timbre-v3.0`) | Multilingual Speech-to-Text and Text-to-Speech via Vachana developer platform *(In Progress)* |
 | **Authentication** | PyJWT, bcrypt (12 rounds) | Stateless JWT tokens, role-based access control (RBAC), and email OTPs |
-| **Audio Processing** | Web Audio API, MediaRecorder | Client-side audio visualizer, frequency spectrum analysis, and RIFF/WAVE stream packaging |
-| **Automated Testing** | Pytest, FastAPI TestClient | Comprehensive test suites for auth, briefs, matching, AI assistance, and voice pipelines |
+| **Automated Testing** | Pytest, FastAPI TestClient | Test suites for auth, briefs, matching, and AI assistance |
 
 ---
 
@@ -233,13 +233,10 @@ Run the automated test suites from the `backend/` directory:
 ```bash
 cd backend
 
-# 1. Run Gnani Voice Service & Endpoint Tests
-python -m pytest tests/test_voice_service.py -v
-
-# 2. Run Matching Engine & Scoring Tests
+# 1. Run Matching Engine & Scoring Tests
 python -m pytest tests/test_matching_engine.py -v
 
-# 3. Verify Frontend Production Build
+# 2. Verify Frontend Production Build
 cd ../frontend
 npm run build
 ```
@@ -259,17 +256,14 @@ Kivora/
 │   ├── kivora_auth_portal.jpg
 │   ├── landing.png
 │   └── login.png
-├── docs/                                 # 📚 Comprehensive Architecture & Reports
+├── docs/                                 # 📚 Architecture & Reports
 │   ├── Kivora_Solution_Overview.pdf      # 📄 Solution Pitch PDF Backup
-│   ├── PHASE_2_VOICE_INTEGRATION_REPORT.md
-│   ├── PHASE_2_INSPECTION_REPORT.md
 │   └── screenshots/
 ├── backend/                              # ⚡ FastAPI Python Backend
 │   ├── app/
 │   │   ├── api/                          # REST API Route Controllers
 │   │   │   ├── auth.py                   # JWT & OAuth Endpoints
 │   │   │   ├── ai.py                     # Gemini AI Brief & Kivo Chatbot
-│   │   │   ├── voice.py                  # Gnani Prisma STT & Timbre TTS
 │   │   │   ├── creators.py               # Creator Profiles & Discovery
 │   │   │   ├── briefs.py                 # Campaign Briefs & Applications
 │   │   │   ├── matching.py               # 4-Tier Matching Engine
@@ -279,7 +273,6 @@ Kivora/
 │   │   ├── models/                       # SQLAlchemy Relational Models
 │   │   ├── schemas/                      # Pydantic Request/Response Models
 │   │   ├── services/                     # Business Logic & AI Services
-│   │   │   ├── gnani_service.py          # Gnani Voice STT & TTS Orchestrator
 │   │   │   ├── brief_builder.py          # AI Brief Synthesis Engine
 │   │   │   ├── pitch_assistant.py        # Proposal Pitch Assistant
 │   │   │   └── kivo_knowledge.py         # Grounded Knowledge Retriever
@@ -290,15 +283,12 @@ Kivora/
 └── frontend/                             # ⚛️ React 19 + Vite Frontend
     ├── src/
     │   ├── components/                   # UI Modules & Modals
-    │   │   ├── FloatingKivoChatbot.jsx   # Kivo AI Concierge & Voice Trigger
-    │   │   ├── KivoVoiceAssistantModal.jsx # Full-Screen Voice Modal
+    │   │   ├── FloatingKivoChatbot.jsx   # Kivo AI Concierge
     │   │   ├── MessagesInbox.jsx         # Messaging
     │   │   ├── CreatorDashboard.jsx      # Creator Workspace
     │   │   ├── BrandDashboard.jsx        # Brand Campaign Desk
     │   │   └── AdminDashboard.jsx        # Admin Verification Desk
     │   ├── services/                     # API Client Services
-    │   ├── utils/
-    │   │   └── useVoiceRecorder.js       # Browser Audio Stream & Visualizer Hook
     │   ├── App.jsx                       # Master Routing & State Controller
     │   └── App.css                       # Cosmic Dark Luxury Styles
     └── package.json                      # Frontend Dependencies
@@ -309,14 +299,12 @@ Kivora/
 ## 📄 Key Documentation Links
 
 * **One-Page Solution Pitch:** [`Kivora_Solution_Overview.pdf`](./Kivora_Solution_Overview.pdf)
-* **Phase 2 Voice Integration Report:** [`docs/PHASE_2_VOICE_INTEGRATION_REPORT.md`](./docs/PHASE_2_VOICE_INTEGRATION_REPORT.md)
-* **Pre-Implementation Inspection Report:** [`docs/PHASE_2_INSPECTION_REPORT.md`](./docs/PHASE_2_INSPECTION_REPORT.md)
 
 ---
 
 <div align="center">
 
 **Kivora** — Pioneering Trust & Verified Excellence in the Generative AI Era.  
-*Built for The Great Indian Internship Challenge by Gnani*
+*Built for the ByteXL HacXlerate 2026 Hackathon · Kampus.VC Challenge*
 
 </div>
